@@ -1,0 +1,206 @@
+/* Global reset */
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #1e3c72, #2a5298);
+  color: #fff;
+}
+
+/* Main Container */
+.users-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+/* Title */
+h1 {
+  margin-bottom: 25px;
+  font-size: 2.4em;
+  text-align: center;
+  text-shadow: 2px 3px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 35px;
+  flex-wrap: wrap;
+}
+
+.search-bar {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 30px;
+  width: 280px;
+  font-size: 1em;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.search-bar:focus {
+  box-shadow: 0 0 12px #00e1ff;
+  transform: scale(1.03);
+}
+
+.toggle-btn {
+  padding: 10px 25px;
+  border: none;
+  border-radius: 25px;
+  background: #00e1ff;
+  color: #0a0a0a;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.toggle-btn:hover {
+  background: #05c3d4;
+  transform: translateY(-2px);
+}
+
+/* Card Grid */
+.user-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 25px;
+  width: 100%;
+  max-width: 1200px;
+  transition: all 0.5s ease;
+  padding: 0 10px;
+}
+
+/* User Card */
+.user-card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 18px;
+  padding: 25px;
+  text-align: center;
+  transition: all 0.4s ease;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+  animation: fadeInUp 0.6s forwards;
+  opacity: 0;
+  transform: translateY(20px);
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.user-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+}
+
+/* Profile Image */
+.user-card img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff;
+  margin-bottom: 15px;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
+}
+
+.user-card h3 {
+  margin: 8px 0;
+  font-size: 1.4em;
+  color: #f8f9fa;
+  font-weight: 600;
+}
+
+.user-card p {
+  margin: 6px 0;
+  color: #e0e0e0;
+  font-size: 0.95em;
+  line-height: 1.5;
+}
+
+.user-card strong {
+  color: #00e1ff;
+}
+
+/* Address Placeholder */
+.user-card p.no-address {
+  color: #bbb;
+  font-style: italic;
+}
+
+/* Table */
+.user-table {
+  width: 100%;
+  max-width: 1100px;
+  border-collapse: collapse;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  overflow: hidden;
+  animation: fadeInUp 0.5s ease forwards;
+}
+
+th,
+td {
+  padding: 14px 16px;
+  text-align: left;
+  color: #fff;
+  font-size: 0.95em;
+}
+
+th {
+  background: rgba(0, 0, 0, 0.35);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.table-img {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Footer */
+.footer {
+  margin-top: 45px;
+  color: #d0d0d0;
+  font-size: 0.9em;
+}
+
+.footer a {
+  color: #00e1ff;
+  text-decoration: none;
+}
+
+.footer a:hover {
+  color: pink;
+}
+.no-address {
+  color: gray;
+  font-style: italic;
+}

@@ -1,0 +1,236 @@
+/* Ensure full viewport coverage */
+.testimonials-section {
+  width: 100vw; /* Force it to stretch across the viewport */
+  min-height: 100vh; /* Take up full screen height */
+  background: linear-gradient(to right, #dbeafe, #ecfeff);
+  padding: 60px 0;
+  margin: 0; /* Remove extra spacing */
+  box-sizing: border-box;
+}
+
+/* Keep container centered but allow full background */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Grid Layout */
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.section-title {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 40px;
+  font-weight: bold;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .testimonial-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Card styling (unchanged) */
+.testimonial-card {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(18px);
+  border-radius: 28px;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.12),
+    inset 0 0 10px rgba(255, 255, 255, 0.15);
+  padding: 2rem 2.2rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  opacity: 0;
+  animation: fadeInUp 1s forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Hover */
+.testimonial-card:hover {
+  transform: translateY(-10px);
+  box-shadow:
+    0 20px 38px rgba(60, 130, 255, 0.4),
+    inset 0 0 20px rgba(255, 255, 255, 0.25);
+  border-color: #5f87ff;
+  cursor: pointer;
+}
+
+/* Profile image floating */
+.profile-img {
+  position: relative;
+  width: 130px;
+  height: 149px;
+  margin: -52px auto 1.5rem auto;
+  border-radius: 50%;
+  overflow: visible;
+  border: 3px solid transparent;
+  box-shadow: 0 0 14px rgba(95, 135, 255, 0.85);
+  background: radial-gradient(circle at center, #8aacf9a1, transparent 65%);
+  transition: box-shadow 0.3s ease;
+}
+
+.profile-img img {
+  width: 130px;
+  height: 149px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid #fff;
+}
+
+/* Ring animation */
+.profile-img::after {
+  content: "";
+  position: absolute;
+  top: -12%;
+  left: -12%;
+  width: 124%;
+  height: 124%;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-image: linear-gradient(90deg, #869aff, #b3d1ff) 1;
+  animation: ringRotate 25s linear infinite;
+}
+
+@keyframes ringRotate {
+  0% { transform: rotate(0deg);}
+  100% { transform: rotate(360deg);}
+}
+
+/* Profile pulse on hover */
+.testimonial-card:hover .profile-img {
+  box-shadow: 0 0 26px 6px #5f87ffcc;
+  animation: pulseGlow 2.8s infinite ease-in-out alternate;
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 18px 2px #7294ffbb;}
+  100% { box-shadow: 0 0 32px 8px #5f87ffcc;}
+}
+
+/* Name */
+.client-name {
+  font-weight: 700;
+  font-size: 1.38rem;
+  text-align: center;
+  color: #1c1f37;
+  margin-bottom: 0.5rem;
+  user-select: none;
+}
+
+/* Problem pill */
+.problem-pill {
+  background: linear-gradient(95deg, #cbbaff 10%, #66d6ea 90%);
+  color: #3a2170;
+  font-weight: 600;
+  font-size: 1.05rem;
+  text-align: center;
+  border-radius: 22px;
+  padding: 5px 22px;
+  box-shadow: 0 2px 9px #bfa0f750;
+  margin: 0 auto 1.2rem auto;
+  user-select: none;
+}
+
+/* Problem description */
+.problem-desc {
+  font-size: 1rem;
+  font-style: italic;
+  color: #4e5070;
+  opacity: 0.78;
+  text-align: justify;
+  line-height: 1.45;
+  margin-bottom: 1.5rem;
+  user-select: text;
+}
+
+/* Consultant & sessions container */
+.consultant-sessions-container {
+  border-top: 1px solid rgba(255, 255, 255, 0.3);
+  padding-top: 1rem;
+  margin-bottom: 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  color: #565c7a;
+}
+
+.consultant {
+  font-weight: 600;
+  color: #5162d1;
+  position: relative;
+  cursor: default;
+  transition: color 0.3s ease;
+}
+
+.consultant:hover {
+  color: #6a7ffa;
+}
+
+.consultant::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #6a7ffa, #5162d1);
+  transition: width 0.3s ease;
+}
+
+.consultant:hover::after {
+  width: 100%;
+}
+
+/* Sessions */
+.sessions {
+  background: rgba(142, 155, 255, 0.15);
+  padding: 5px 14px;
+  border-radius: 14px;
+  font-weight: 600;
+  color: #3f4e9a;
+  box-shadow: inset 0 1px 6px #9db3ffc3;
+}
+
+/* Change after therapy */
+.therapy-change {
+  color: #1b824e;
+  font-weight: bold;
+  font-size: 1.15rem;
+  text-align: center;
+  background: linear-gradient(120deg, #38b48b, #7fe59c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-top: 0.9rem;
+  user-select: none;
+}
+
+/* Animation fade-in */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

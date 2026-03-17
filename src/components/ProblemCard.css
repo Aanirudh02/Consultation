@@ -1,0 +1,11 @@
+.problem-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+.problem-card h3 {
+  color: #4f46e5;
+  margin-bottom: 10px;
+}
